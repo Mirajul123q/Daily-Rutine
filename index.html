@@ -51,6 +51,7 @@
             justify-content: space-between;
             align-items: center;
             flex-wrap: wrap;
+            gap: 10px;
         }
 
         .logo {
@@ -62,6 +63,28 @@
 
         .logo span {
             color: var(--primary-color);
+        }
+
+        .header-actions {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .direct-link-btn {
+            background: #ffb703;
+            color: #1d3557;
+            padding: 5px 14px;
+            border-radius: 20px;
+            font-size: 13px;
+            font-weight: 700;
+            text-decoration: none;
+            transition: 0.2s;
+        }
+
+        .direct-link-btn:hover {
+            background: #faa307;
         }
 
         .live-badge {
@@ -110,14 +133,23 @@
 
         /* Ad Container Styling */
         .ad-banner {
-            background-color: #e9ecef;
-            border: 2px dashed #adb5bd;
+            background-color: #f8f9fa;
+            border: 1px solid #dee2e6;
             color: #6c757d;
             text-align: center;
-            padding: 20px;
+            padding: 12px;
             margin: 20px 0;
             border-radius: 8px;
-            font-size: 14px;
+            font-size: 13px;
+            overflow-x: auto;
+        }
+
+        .ad-slot-inner {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
         }
 
         /* Main Layout Grid */
@@ -237,7 +269,7 @@
 
         .sidebar-widget {
             background: white;
-            padding: 20px;
+            padding: 15px;
             border-radius: 10px;
             box-shadow: 0 4px 12px rgba(0,0,0,0.06);
         }
@@ -253,8 +285,11 @@
         .ad-sidebar {
             min-height: 250px;
             display: flex;
+            flex-direction: column;
             align-items: center;
             justify-content: center;
+            gap: 12px;
+            margin: 0;
         }
 
         /* Loader */
@@ -290,7 +325,12 @@
     <header>
         <div class="container nav-wrapper">
             <a href="#" class="logo">ভাইরাল<span>নিউজ</span></a>
-            <div class="live-badge">● অটো আপডেট চালু</div>
+            <div class="header-actions">
+                <a href="https://asiaso.org/4/9870e80de71d208da1fe33d980bc0853" target="_blank" rel="noopener noreferrer" class="direct-link-btn">
+                    🔥 স্পেশাল অফার দেখুন
+                </a>
+                <div class="live-badge">● অটো আপডেট চালু</div>
+            </div>
         </div>
     </header>
 
@@ -305,10 +345,20 @@
     </div>
 
     <div class="container">
-        <!-- TOP AD SLOT (ভবিষ্যতে এখানে Google AdSense কোড বসাবেন) -->
+        <!-- TOP AD SLOT (728x90 Leaderboard) -->
         <div class="ad-banner" id="top-ad-slot">
-            <strong>বিজ্ঞাপন স্পেস (728x90 Leaderboard)</strong><br>
-            ভবিষ্যতে মনিটাইজেশন চালু হলে এখানে আপনার অ্যাড কোড বসাবেন।
+            <div class="ad-slot-inner">
+                <script>
+                  atOptions = {
+                    'key' : '0be3282a818b09517eb5613b914f2e63',
+                    'format' : 'iframe',
+                    'height' : 90,
+                    'width' : 728,
+                    'params' : {}
+                  };
+                </script>
+                <script data-cfasync="false" src="https://brijmohan.org/22/0be3282a818b09517eb5613b914f2e63"></script>
+            </div>
         </div>
 
         <!-- Category Buttons -->
@@ -328,13 +378,19 @@
 
             <!-- Sidebar -->
             <aside class="sidebar">
-                <!-- SIDEBAR AD SLOT 1 -->
+                <!-- SIDEBAR AD SLOT 1 (300x250) -->
                 <div class="sidebar-widget">
                     <div class="ad-banner ad-sidebar" id="sidebar-ad-1">
-                        <div>
-                            <strong>বিজ্ঞাপন স্পেস (300x250)</strong><br>
-                            সাইডবার অ্যাড এখানে বসবে
-                        </div>
+                        <script>
+                          atOptions = {
+                            'key' : 'aa236549214d76d6382eaaddc81dd6d0',
+                            'format' : 'iframe',
+                            'height' : 250,
+                            'width' : 300,
+                            'params' : {}
+                          };
+                        </script>
+                        <script data-cfasync="false" src="https://brijmohan.org/22/aa236549214d76d6382eaaddc81dd6d0"></script>
                     </div>
                 </div>
 
@@ -349,22 +405,60 @@
                     </p>
                 </div>
 
-                <!-- SIDEBAR AD SLOT 2 -->
+                <!-- SIDEBAR AD SLOT 2 (300x160 & 600x160) -->
                 <div class="sidebar-widget">
                     <div class="ad-banner ad-sidebar" id="sidebar-ad-2">
-                        <div>
-                            <strong>বিজ্ঞাপন স্পেস (300x600)</strong><br>
-                            লম্বা সাইডবার অ্যাড এখানে বসবে
-                        </div>
+                        <script>
+                          atOptions = {
+                            'key' : '9af02229e85e9f780a5102a650e9ca2f',
+                            'format' : 'iframe',
+                            'height' : 300,
+                            'width' : 160,
+                            'params' : {}
+                          };
+                        </script>
+                        <script data-cfasync="false" src="https://brijmohan.org/22/9af02229e85e9f780a5102a650e9ca2f"></script>
+
+                        <script>
+                          atOptions = {
+                            'key' : 'feb691ece4853912c71a2acb12f9f306',
+                            'format' : 'iframe',
+                            'height' : 600,
+                            'width' : 160,
+                            'params' : {}
+                          };
+                        </script>
+                        <script data-cfasync="false" src="https://brijmohan.org/22/feb691ece4853912c71a2acb12f9f306"></script>
                     </div>
                 </div>
             </aside>
         </div>
 
-        <!-- BOTTOM AD SLOT -->
+        <!-- BOTTOM AD SLOT (468x60 & 320x50) -->
         <div class="ad-banner" id="bottom-ad-slot">
-            <strong>বিজ্ঞাপন স্পেস (Footer Banner)</strong><br>
-            পেজের নিচের অংশের বিজ্ঞাপনের জায়গা।
+            <div class="ad-slot-inner">
+                <script>
+                  atOptions = {
+                    'key' : '224d5e9f55147c4a7e76cc6e96f8a511',
+                    'format' : 'iframe',
+                    'height' : 60,
+                    'width' : 468,
+                    'params' : {}
+                  };
+                </script>
+                <script data-cfasync="false" src="https://brijmohan.org/22/224d5e9f55147c4a7e76cc6e96f8a511"></script>
+
+                <script>
+                  atOptions = {
+                    'key' : '37b012d1518e9c9aff7b65c49d9cb895',
+                    'format' : 'iframe',
+                    'height' : 50,
+                    'width' : 320,
+                    'params' : {}
+                  };
+                </script>
+                <script data-cfasync="false" src="https://brijmohan.org/22/37b012d1518e9c9aff7b65c49d9cb895"></script>
+            </div>
         </div>
     </div>
 
@@ -375,13 +469,17 @@
         </div>
     </footer>
 
+    <!-- Native Banner Container & Script -->
+    <script async fetchpriority="high" data-cfasync="false" src="https://brijmohan.org/21/81d8467125e3a687366cbef9facc7634"></script>
+
+    <!-- Additional Ad Scripts -->
+    <script data-cfasync="false" src="https://brijmohan.org/14/cdceeca699d89d1568572d507106aded"></script>
+    <script data-cfasync="false" src="https://ahuramazda.org/1/a15eaa3a0b4fa58e997b2c79001fef05"></script>
+
     <!-- Auto News Fetching Script -->
     <script>
-        // RSS to JSON API ব্যবহার করে লাইভ নিউজ আনা হচ্ছে (কোনো API Key ছাড়াই কাজ করবে)
         const RSS_TO_JSON_API = 'https://api.rss2json.com/v1/api.json?rss_url=';
         let currentFeedUrl = 'https://www.bbc.com/bengali/index.xml';
-
-        // ডিফল্ট ইমেজ (যদি কোনো নিউজে ছবি না থাকে)
         const defaultImage = 'https://images.unsplash.com/photo-1504711434969-e33886168f5c?auto=format&fit=crop&w=600&q=80';
 
         async function fetchNews(feedUrl) {
@@ -396,22 +494,17 @@
                 if (data.status === 'ok' && data.items.length > 0) {
                     container.innerHTML = '';
                     let headlines = [];
+                    let nativeAdPlaced = false;
 
                     data.items.forEach((item, index) => {
                         headlines.push(item.title);
 
-                        // ছবি খুঁজে বের করা
                         let imgUrl = item.thumbnail || (item.enclosure && item.enclosure.link) || defaultImage;
-                        
-                        // ডেসক্রিপশন থেকে HTML ট্যাগ পরিষ্কার করা
                         let cleanDesc = item.description.replace(/<[^>]*>?/gm, '');
-
-                        // সময় ফরম্যাট করা
                         let pubDate = new Date(item.pubDate).toLocaleDateString('bn-BD', {
                             day: 'numeric', month: 'short', year: 'numeric'
                         });
 
-                        // নিউজ কার্ড তৈরি
                         const card = document.createElement('article');
                         card.className = 'news-card';
                         card.innerHTML = `
@@ -430,20 +523,25 @@
                         `;
                         container.appendChild(card);
 
-                        // প্রতি ৪টি নিউজের পর পর একটি ইন-ফিড অ্যাড স্লট তৈরি (আয় বাড়ানোর জন্য)
+                        // প্রতি ৪টি নিউজের পর পর ইন-ফিড অ্যাড স্লট (প্রথমবার নেটিভ ব্যানার কন্টেইনারসহ)
                         if ((index + 1) % 4 === 0) {
                             const inFeedAd = document.createElement('div');
                             inFeedAd.className = 'ad-banner';
                             inFeedAd.style.gridColumn = '1 / -1';
-                            inFeedAd.innerHTML = '<strong>ইন-ফিড বিজ্ঞাপন স্পেস</strong> - নিউজের মাঝখানে অ্যাড বসানোর জায়গা';
+
+                            if (!nativeAdPlaced) {
+                                inFeedAd.innerHTML = `<div id="container-81d8467125e3a687366cbef9facc7634"></div>`;
+                                nativeAdPlaced = true;
+                            } else {
+                                inFeedAd.innerHTML = `<a href="https://asiaso.org/4/9870e80de71d208da1fe33d980bc0853" target="_blank" rel="noopener noreferrer" class="direct-link-btn">🔥 আরও ভাইরাল কন্টেন্ট দেখুন</a>`;
+                            }
+
                             container.appendChild(inFeedAd);
                         }
                     });
 
-                    // ব্রেকিং নিউজ টিকার আপডেট
                     marquee.innerText = headlines.slice(0, 6).join('   ★   ');
-                    
-                    // আপডেট সময় দেখানো
+
                     const now = new Date().toLocaleTimeString('bn-BD');
                     document.getElementById('last-updated').innerText = `সর্বশেষ আপডেট: ${now}`;
                 } else {
@@ -455,7 +553,6 @@
             }
         }
 
-        // ক্যাটাগরি পরিবর্তন ফাংশন
         function loadNews(url, btnElement) {
             currentFeedUrl = url;
             document.querySelectorAll('.cat-btn').forEach(btn => btn.classList.remove('active'));
@@ -463,15 +560,13 @@
             fetchNews(url);
         }
 
-        // পেজ লোড হলে প্রথমবার খবর আনবে
         window.onload = () => {
             fetchNews(currentFeedUrl);
         };
 
-        // প্রতি ১০ মিনিট (600,000 মিলিসেকেন্ড) পরপর অটোমেটিক নতুন খবর আপডেট হবে
         setInterval(() => {
             fetchNews(currentFeedUrl);
         }, 600000);
     </script>
 </body>
-</html>
+    </html>
