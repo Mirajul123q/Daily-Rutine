@@ -1,572 +1,762 @@
 <!DOCTYPE html>
 <html lang="bn">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>ভাইরাল নিউজ পোর্টাল - প্রতি মুহূর্তের তাজা খবর</title>
-    <!-- Google Fonts (Hind Siliguri for Bangla) -->
-    <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
-    <style>
-        :root {
-            --primary-color: #e63946;
-            --dark-color: #1d3557;
-            --light-bg: #f4f6f9;
-            --card-bg: #ffffff;
-            --text-color: #2b2d42;
-            --border-color: #e0e0e0;
-        }
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#1d3557">
+<meta name="description" content="প্রতি মুহূর্তের তাজা খবর, বাংলাদেশ, বিশ্ব ও প্রযুক্তির সংবাদ।">
+<title>ভাইরাল নিউজ - সর্বশেষ খবর</title>
 
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-            font-family: 'Hind Siliguri', sans-serif;
-        }
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
 
-        body {
-            background-color: var(--light-bg);
-            color: var(--text-color);
-            line-height: 1.6;
-        }
+<style>
+:root {
+ --primary:#e63946;
+ --dark:#1d3557;
+ --bg:#f4f6f9;
+ --white:#fff;
+ --text:#2b2d42;
+ --border:#e0e0e0;
+}
 
-        /* Header & Navbar */
-        header {
-            background-color: var(--dark-color);
-            color: white;
-            padding: 15px 0;
-            position: sticky;
-            top: 0;
-            z-index: 1000;
-            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
-        }
+* {
+ margin:0;
+ padding:0;
+ box-sizing:border-box;
+ font-family:'Hind Siliguri',sans-serif;
+}
 
-        .container {
-            max-width: 1200px;
-            margin: 0 auto;
-            padding: 0 20px;
-        }
+body {
+ background:var(--bg);
+ color:var(--text);
+ line-height:1.6;
+}
 
-        .nav-wrapper {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            flex-wrap: wrap;
-            gap: 10px;
-        }
+.container {
+ max-width:1200px;
+ margin:auto;
+ padding:0 16px;
+}
 
-        .logo {
-            font-size: 28px;
-            font-weight: 700;
-            color: #fff;
-            text-decoration: none;
-        }
+header {
+ background:var(--dark);
+ color:white;
+ position:sticky;
+ top:0;
+ z-index:1000;
+ padding:14px 0;
+ box-shadow:0 2px 10px #0002;
+}
 
-        .logo span {
-            color: var(--primary-color);
-        }
+.nav-wrapper {
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ gap:12px;
+ flex-wrap:wrap;
+}
 
-        .header-actions {
-            display: flex;
-            align-items: center;
-            gap: 12px;
-            flex-wrap: wrap;
-        }
+.logo {
+ font-size:27px;
+ font-weight:700;
+ color:white;
+ text-decoration:none;
+}
 
-        .direct-link-btn {
-            background: #ffb703;
-            color: #1d3557;
-            padding: 5px 14px;
-            border-radius: 20px;
-            font-size: 13px;
-            font-weight: 700;
-            text-decoration: none;
-            transition: 0.2s;
-        }
+.logo span {color:var(--primary);}
 
-        .direct-link-btn:hover {
-            background: #faa307;
-        }
+.header-actions {
+ display:flex;
+ align-items:center;
+ gap:10px;
+ flex-wrap:wrap;
+}
 
-        .live-badge {
-            background: var(--primary-color);
-            color: white;
-            padding: 4px 12px;
-            border-radius: 20px;
-            font-size: 14px;
-            font-weight: 600;
-            display: inline-flex;
-            align-items: center;
-            gap: 6px;
-            animation: pulse 1.5s infinite;
-        }
+.direct-link-btn {
+ background:#ffb703;
+ color:#1d3557;
+ padding:6px 14px;
+ border-radius:20px;
+ font-weight:700;
+ font-size:13px;
+ text-decoration:none;
+}
 
-        @keyframes pulse {
-            0% { opacity: 1; }
-            50% { opacity: 0.6; }
-            100% { opacity: 1; }
-        }
+.live-badge {
+ background:var(--primary);
+ padding:5px 12px;
+ border-radius:20px;
+ font-size:13px;
+}
 
-        /* Breaking News Ticker */
-        .breaking-news {
-            background: #fff;
-            border-bottom: 1px solid var(--border-color);
-            padding: 10px 0;
-            display: flex;
-            align-items: center;
-            overflow: hidden;
-        }
+.breaking-news {
+ background:white;
+ border-bottom:1px solid var(--border);
+ padding:10px 0;
+ overflow:hidden;
+}
 
-        .breaking-title {
-            background: var(--primary-color);
-            color: white;
-            padding: 4px 15px;
-            font-weight: 600;
-            white-space: nowrap;
-            margin-right: 15px;
-            border-radius: 4px;
-        }
+.breaking-inner {
+ display:flex;
+ align-items:center;
+ gap:12px;
+}
 
-        marquee {
-            font-weight: 500;
-            color: var(--dark-color);
-        }
+.breaking-title {
+ background:var(--primary);
+ color:white;
+ padding:4px 13px;
+ border-radius:4px;
+ white-space:nowrap;
+ font-weight:600;
+}
 
-        /* Ad Container Styling */
-        .ad-banner {
-            background-color: #f8f9fa;
-            border: 1px solid #dee2e6;
-            color: #6c757d;
-            text-align: center;
-            padding: 12px;
-            margin: 20px 0;
-            border-radius: 8px;
-            font-size: 13px;
-            overflow-x: auto;
-        }
+#breaking-marquee {
+ flex:1;
+ min-width:0;
+ color:var(--dark);
+ font-weight:500;
+ overflow:hidden;
+ white-space:nowrap;
+}
 
-        .ad-slot-inner {
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            gap: 10px;
-        }
+.ad-banner {
+ width:100%;
+ min-width:0;
+ margin:20px auto;
+ padding:12px;
+ text-align:center;
+ background:#f8f9fa;
+ border:1px solid #e1e5e9;
+ border-radius:8px;
+ overflow:hidden;
+}
 
-        /* Main Layout Grid */
-        .main-layout {
-            display: grid;
-            grid-template-columns: 3fr 1fr;
-            gap: 25px;
-            margin-top: 20px;
-        }
+.ad-content {
+ width:100%;
+ display:flex;
+ justify-content:center;
+ align-items:center;
+ flex-wrap:wrap;
+ gap:12px;
+}
 
-        /* Category Filter */
-        .category-bar {
-            display: flex;
-            gap: 10px;
-            margin-bottom: 20px;
-            flex-wrap: wrap;
-        }
+.ad-content iframe {
+ max-width:100%;
+}
 
-        .cat-btn {
-            padding: 8px 18px;
-            border: none;
-            background: white;
-            color: var(--dark-color);
-            font-weight: 600;
-            border-radius: 5px;
-            cursor: pointer;
-            transition: 0.3s;
-            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
-        }
+.ad-slot {
+ display:flex;
+ justify-content:center;
+ align-items:center;
+ width:100%;
+ min-width:0;
+ overflow:hidden;
+}
 
-        .cat-btn.active, .cat-btn:hover {
-            background: var(--primary-color);
-            color: white;
-        }
+.ad-slot:empty {
+ display:none;
+}
 
-        /* News Grid */
-        .news-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-            gap: 20px;
-        }
+.main-layout {
+ display:grid;
+ grid-template-columns:minmax(0,3fr) minmax(0,1fr);
+ gap:24px;
+ margin-top:20px;
+}
 
-        .news-card {
-            background: var(--card-bg);
-            border-radius: 10px;
-            overflow: hidden;
-            box-shadow: 0 4px 12px rgba(0,0,0,0.06);
-            transition: transform 0.3s ease;
-            display: flex;
-            flex-direction: column;
-        }
+.category-bar {
+ display:flex;
+ gap:9px;
+ flex-wrap:wrap;
+ margin:20px 0;
+}
 
-        .news-card:hover {
-            transform: translateY(-5px);
-        }
+.cat-btn {
+ border:0;
+ padding:8px 15px;
+ background:white;
+ color:var(--dark);
+ border-radius:5px;
+ font-weight:600;
+ cursor:pointer;
+}
 
-        .news-img {
-            width: 100%;
-            height: 180px;
-            object-fit: cover;
-            background-color: #ddd;
-        }
+.cat-btn.active,
+.cat-btn:hover {
+ background:var(--primary);
+ color:white;
+}
 
-        .news-content {
-            padding: 15px;
-            flex-grow: 1;
-            display: flex;
-            flex-direction: column;
-            justify-content: space-between;
-        }
+.news-grid {
+ display:grid;
+ grid-template-columns:repeat(auto-fill,minmax(260px,1fr));
+ gap:18px;
+ align-content:start;
+}
 
-        .news-meta {
-            font-size: 12px;
-            color: #777;
-            margin-bottom: 8px;
-            display: flex;
-            justify-content: space-between;
-        }
+.news-card {
+ background:white;
+ border-radius:10px;
+ overflow:hidden;
+ box-shadow:0 4px 12px #0000000d;
+ display:flex;
+ flex-direction:column;
+ min-width:0;
+}
 
-        .news-title {
-            font-size: 18px;
-            font-weight: 700;
-            margin-bottom: 10px;
-            color: var(--dark-color);
-            text-decoration: none;
-            display: block;
-        }
+.news-img {
+ width:100%;
+ height:180px;
+ object-fit:cover;
+ background:#ddd;
+}
 
-        .news-title:hover {
-            color: var(--primary-color);
-        }
+.news-content {
+ padding:15px;
+ display:flex;
+ flex-direction:column;
+ flex:1;
+}
 
-        .news-desc {
-            font-size: 14px;
-            color: #555;
-            margin-bottom: 15px;
-            display: -webkit-box;
-            -webkit-line-clamp: 3;
-            -webkit-box-orient: vertical;
-            overflow: hidden;
-        }
+.news-meta {
+ display:flex;
+ justify-content:space-between;
+ gap:8px;
+ color:#777;
+ font-size:12px;
+ margin-bottom:8px;
+}
 
-        .read-more {
-            display: inline-block;
-            color: var(--primary-color);
-            font-weight: 600;
-            text-decoration: none;
-            font-size: 14px;
-        }
+.news-title {
+ display:block;
+ font-size:18px;
+ font-weight:700;
+ color:var(--dark);
+ text-decoration:none;
+ margin-bottom:9px;
+}
 
-        /* Sidebar */
-        .sidebar {
-            display: flex;
-            flex-direction: column;
-            gap: 20px;
-        }
+.news-title:hover {color:var(--primary);}
 
-        .sidebar-widget {
-            background: white;
-            padding: 15px;
-            border-radius: 10px;
-            box-shadow: 0 4px 12px rgba(0,0,0,0.06);
-        }
+.news-desc {
+ font-size:14px;
+ color:#555;
+ margin-bottom:12px;
+}
 
-        .widget-title {
-            font-size: 18px;
-            font-weight: 700;
-            margin-bottom: 15px;
-            padding-bottom: 8px;
-            border-bottom: 2px solid var(--primary-color);
-        }
+.read-more {
+ color:var(--primary);
+ font-weight:600;
+ text-decoration:none;
+ margin-top:auto;
+}
 
-        .ad-sidebar {
-            min-height: 250px;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            gap: 12px;
-            margin: 0;
-        }
+.sidebar {
+ display:flex;
+ flex-direction:column;
+ gap:18px;
+ min-width:0;
+}
 
-        /* Loader */
-        .loader {
-            text-align: center;
-            padding: 40px;
-            font-size: 18px;
-            font-weight: 600;
-            color: var(--dark-color);
-            grid-column: 1 / -1;
-        }
+.sidebar-widget {
+ background:white;
+ border-radius:10px;
+ padding:15px;
+ box-shadow:0 4px 12px #0000000d;
+ min-width:0;
+ overflow:hidden;
+}
 
-        /* Footer */
-        footer {
-            background: var(--dark-color);
-            color: white;
-            text-align: center;
-            padding: 25px 0;
-            margin-top: 40px;
-        }
+.widget-title {
+ font-size:18px;
+ border-bottom:2px solid var(--primary);
+ margin-bottom:12px;
+ padding-bottom:8px;
+}
 
-        /* Responsive */
-        @media (max-width: 768px) {
-            .main-layout {
-                grid-template-columns: 1fr;
-            }
-        }
-    </style>
+.loader {
+ grid-column:1/-1;
+ text-align:center;
+ padding:35px 10px;
+ color:var(--dark);
+ font-weight:600;
+}
+
+.status {
+ font-size:12px;
+ color:#777;
+ text-align:center;
+ padding:5px;
+}
+
+footer {
+ background:var(--dark);
+ color:white;
+ text-align:center;
+ padding:25px 0;
+ margin-top:40px;
+}
+
+@media(max-width:768px) {
+ .main-layout {
+  grid-template-columns:1fr;
+ }
+ .sidebar {
+  display:grid;
+  grid-template-columns:1fr;
+ }
+ .news-grid {
+  grid-template-columns:repeat(auto-fill,minmax(230px,1fr));
+ }
+ .logo {font-size:23px;}
+}
+
+@media(max-width:480px) {
+ .container {padding:0 12px;}
+ .news-grid {grid-template-columns:1fr;}
+ .news-img {height:200px;}
+ .header-actions {width:100%;}
+ .live-badge {font-size:11px;}
+ .ad-banner {padding:6px;}
+}
+</style>
 </head>
+
 <body>
 
-    <!-- Header -->
-    <header>
-        <div class="container nav-wrapper">
-            <a href="#" class="logo">ভাইরাল<span>নিউজ</span></a>
-            <div class="header-actions">
-                <a href="https://asiaso.org/4/9870e80de71d208da1fe33d980bc0853" target="_blank" rel="noopener noreferrer" class="direct-link-btn">
-                    🔥 স্পেশাল অফার দেখুন
-                </a>
-                <div class="live-badge">● অটো আপডেট চালু</div>
-            </div>
-        </div>
-    </header>
+<header>
+ <div class="container nav-wrapper">
+  <a href="#" class="logo">ভাইরাল<span>নিউজ</span></a>
 
-    <!-- Breaking News Ticker -->
-    <div class="breaking-news">
-        <div class="container" style="display: flex; align-items: center; width: 100%;">
-            <span class="breaking-title">সর্বশেষ</span>
-            <marquee id="breaking-marquee" onmouseover="this.stop();" onmouseout="this.start();">
-                তাজা এবং ভাইরাল খবর লোড হচ্ছে, অনুগ্রহ করে অপেক্ষা করুন...
-            </marquee>
-        </div>
-    </div>
+  <div class="header-actions">
+   <a href="https://asiaso.org/4/9870e80de71d208da1fe33d980bc0853"
+      target="_blank" rel="noopener noreferrer"
+      class="direct-link-btn">🔥 স্পেশাল অফার দেখুন</a>
 
-    <div class="container">
-        <!-- TOP AD SLOT (728x90 Leaderboard) -->
-        <div class="ad-banner" id="top-ad-slot">
-            <div class="ad-slot-inner">
-                <script>
-                  atOptions = {
-                    'key' : '0be3282a818b09517eb5613b914f2e63',
-                    'format' : 'iframe',
-                    'height' : 90,
-                    'width' : 728,
-                    'params' : {}
-                  };
-                </script>
-                <script data-cfasync="false" src="https://brijmohan.org/22/0be3282a818b09517eb5613b914f2e63"></script>
-            </div>
-        </div>
+   <span class="live-badge">● অটো আপডেট চালু</span>
+  </div>
+ </div>
+</header>
 
-        <!-- Category Buttons -->
-        <div class="category-bar">
-            <button class="cat-btn active" onclick="loadNews('https://www.bbc.com/bengali/index.xml', this)">সব খবর (বিবিসি বাংলা)</button>
-            <button class="cat-btn" onclick="loadNews('https://www.prothomalo.com/feed', this)">বাংলাদেশ ও বিশ্ব</button>
-            <button class="cat-btn" onclick="loadNews('https://www.thedailystar.net/frontpage/rss.xml', this)">আন্তর্জাতিক (English)</button>
-            <button class="cat-btn" onclick="loadNews('https://feeds.bbci.co.uk/news/technology/rss.xml', this)">প্রযুক্তি ও ভাইরাল</button>
-        </div>
+<div class="breaking-news">
+ <div class="container breaking-inner">
+  <span class="breaking-title">সর্বশেষ</span>
+  <div id="breaking-marquee">সর্বশেষ খবর লোড হচ্ছে...</div>
+ </div>
+</div>
 
-        <!-- Main Content & Sidebar -->
-        <div class="main-layout">
-            <!-- News Container (Dynamic) -->
-            <div class="news-grid" id="news-container">
-                <div class="loader">নতুন খবর লোড হচ্ছে...</div>
-            </div>
+<div class="container">
 
-            <!-- Sidebar -->
-            <aside class="sidebar">
-                <!-- SIDEBAR AD SLOT 1 (300x250) -->
-                <div class="sidebar-widget">
-                    <div class="ad-banner ad-sidebar" id="sidebar-ad-1">
-                        <script>
-                          atOptions = {
-                            'key' : 'aa236549214d76d6382eaaddc81dd6d0',
-                            'format' : 'iframe',
-                            'height' : 250,
-                            'width' : 300,
-                            'params' : {}
-                          };
-                        </script>
-                        <script data-cfasync="false" src="https://brijmohan.org/22/aa236549214d76d6382eaaddc81dd6d0"></script>
-                    </div>
-                </div>
+ <!-- TOP AD: 728x90 -->
+ <div class="ad-banner">
+  <div id="top-ad-slot" class="ad-content"></div>
+ </div>
 
-                <!-- Auto Refresh Info Widget -->
-                <div class="sidebar-widget">
-                    <h3 class="widget-title">লাইভ সিস্টেম স্ট্যাটাস</h3>
-                    <p style="font-size: 14px; color: #555;">
-                        এই ওয়েবসাইটটি সম্পূর্ণ স্বয়ংক্রিয়। প্রতি ১০ মিনিট পরপর স্বয়ংক্রিয়ভাবে নতুন ও ভাইরাল খবর আপডেট হয়।
-                    </p>
-                    <p style="font-size: 13px; color: var(--primary-color); margin-top: 10px; font-weight: 600;" id="last-updated">
-                        সর্বশেষ আপডেট: এইমাত্র
-                    </p>
-                </div>
+ <div class="category-bar">
+  <button class="cat-btn active"
+   onclick="loadNews('https://www.bbc.com/bengali/index.xml',this)">
+   সব খবর
+  </button>
 
-                <!-- SIDEBAR AD SLOT 2 (300x160 & 600x160) -->
-                <div class="sidebar-widget">
-                    <div class="ad-banner ad-sidebar" id="sidebar-ad-2">
-                        <script>
-                          atOptions = {
-                            'key' : '9af02229e85e9f780a5102a650e9ca2f',
-                            'format' : 'iframe',
-                            'height' : 300,
-                            'width' : 160,
-                            'params' : {}
-                          };
-                        </script>
-                        <script data-cfasync="false" src="https://brijmohan.org/22/9af02229e85e9f780a5102a650e9ca2f"></script>
+  <button class="cat-btn"
+   onclick="loadNews('https://www.prothomalo.com/feed',this)">
+   বাংলাদেশ ও বিশ্ব
+  </button>
 
-                        <script>
-                          atOptions = {
-                            'key' : 'feb691ece4853912c71a2acb12f9f306',
-                            'format' : 'iframe',
-                            'height' : 600,
-                            'width' : 160,
-                            'params' : {}
-                          };
-                        </script>
-                        <script data-cfasync="false" src="https://brijmohan.org/22/feb691ece4853912c71a2acb12f9f306"></script>
-                    </div>
-                </div>
-            </aside>
-        </div>
+  <button class="cat-btn"
+   onclick="loadNews('https://www.thedailystar.net/frontpage/rss.xml',this)">
+   আন্তর্জাতিক
+  </button>
 
-        <!-- BOTTOM AD SLOT (468x60 & 320x50) -->
-        <div class="ad-banner" id="bottom-ad-slot">
-            <div class="ad-slot-inner">
-                <script>
-                  atOptions = {
-                    'key' : '224d5e9f55147c4a7e76cc6e96f8a511',
-                    'format' : 'iframe',
-                    'height' : 60,
-                    'width' : 468,
-                    'params' : {}
-                  };
-                </script>
-                <script data-cfasync="false" src="https://brijmohan.org/22/224d5e9f55147c4a7e76cc6e96f8a511"></script>
+  <button class="cat-btn"
+   onclick="loadNews('https://feeds.bbci.co.uk/news/technology/rss.xml',this)">
+   প্রযুক্তি
+  </button>
+ </div>
 
-                <script>
-                  atOptions = {
-                    'key' : '37b012d1518e9c9aff7b65c49d9cb895',
-                    'format' : 'iframe',
-                    'height' : 50,
-                    'width' : 320,
-                    'params' : {}
-                  };
-                </script>
-                <script data-cfasync="false" src="https://brijmohan.org/22/37b012d1518e9c9aff7b65c49d9cb895"></script>
-            </div>
-        </div>
-    </div>
+ <div class="main-layout">
 
-    <!-- Footer -->
-    <footer>
-        <div class="container">
-            <p>&copy; ২০২৬ ভাইরাল নিউজ পোর্টাল। সর্বস্বত্ব সংরক্ষিত।</p>
-        </div>
-    </footer>
+  <main>
+   <div class="news-grid" id="news-container">
+    <div class="loader">নতুন খবর লোড হচ্ছে...</div>
+   </div>
+  </main>
 
-    <!-- Native Banner Container & Script -->
-    <script async fetchpriority="high" data-cfasync="false" src="https://brijmohan.org/21/81d8467125e3a687366cbef9facc7634"></script>
+  <aside class="sidebar">
 
-    <!-- Additional Ad Scripts -->
-    <script data-cfasync="false" src="https://brijmohan.org/14/cdceeca699d89d1568572d507106aded"></script>
-    <script data-cfasync="false" src="https://ahuramazda.org/1/a15eaa3a0b4fa58e997b2c79001fef05"></script>
+   <!-- SIDEBAR AD 1: 300x250 -->
+   <div class="sidebar-widget">
+    <div id="sidebar-ad-1" class="ad-content"></div>
+   </div>
 
-    <!-- Auto News Fetching Script -->
-    <script>
-        const RSS_TO_JSON_API = 'https://api.rss2json.com/v1/api.json?rss_url=';
-        let currentFeedUrl = 'https://www.bbc.com/bengali/index.xml';
-        const defaultImage = 'https://images.unsplash.com/photo-1504711434969-e33886168f5c?auto=format&fit=crop&w=600&q=80';
+   <div class="sidebar-widget">
+    <h3 class="widget-title">লাইভ সিস্টেম স্ট্যাটাস</h3>
 
-        async function fetchNews(feedUrl) {
-            const container = document.getElementById('news-container');
-            const marquee = document.getElementById('breaking-marquee');
-            container.innerHTML = '<div class="loader">তাজা খবর সংগ্রহ করা হচ্ছে...</div>';
+    <p style="font-size:14px;color:#555">
+     প্রতি ১০ মিনিটে স্বয়ংক্রিয়ভাবে নতুন খবর আপডেট হয়।
+    </p>
 
-            try {
-                const response = await fetch(RSS_TO_JSON_API + encodeURIComponent(feedUrl));
-                const data = await response.json();
+    <p id="last-updated"
+       style="font-size:13px;color:#e63946;margin-top:10px">
+     সর্বশেষ আপডেট: অপেক্ষা করুন
+    </p>
+   </div>
 
-                if (data.status === 'ok' && data.items.length > 0) {
-                    container.innerHTML = '';
-                    let headlines = [];
-                    let nativeAdPlaced = false;
+   <!-- SIDEBAR AD 2: 160x300 and 160x600 -->
+   <div class="sidebar-widget">
+    <div id="sidebar-ad-2a" class="ad-content"></div>
+    <div id="sidebar-ad-2b" class="ad-content"></div>
+   </div>
 
-                    data.items.forEach((item, index) => {
-                        headlines.push(item.title);
+  </aside>
+ </div>
 
-                        let imgUrl = item.thumbnail || (item.enclosure && item.enclosure.link) || defaultImage;
-                        let cleanDesc = item.description.replace(/<[^>]*>?/gm, '');
-                        let pubDate = new Date(item.pubDate).toLocaleDateString('bn-BD', {
-                            day: 'numeric', month: 'short', year: 'numeric'
-                        });
+ <!-- NATIVE AD: Container exists before script loads -->
+ <div class="ad-banner">
+  <div id="container-81d8467125e3a687366cbef9facc7634"
+       class="ad-slot"></div>
+ </div>
 
-                        const card = document.createElement('article');
-                        card.className = 'news-card';
-                        card.innerHTML = `
-                            <img src="${imgUrl}" alt="News Image" class="news-img" onerror="this.src='${defaultImage}'">
-                            <div class="news-content">
-                                <div>
-                                    <div class="news-meta">
-                                        <span>${data.feed.title || 'ভাইরাল নিউজ'}</span>
-                                        <span>${pubDate}</span>
-                                    </div>
-                                    <a href="${item.link}" target="_blank" class="news-title">${item.title}</a>
-                                    <p class="news-desc">${cleanDesc}</p>
-                                </div>
-                                <a href="${item.link}" target="_blank" class="read-more">বিস্তারিত পড়ুন &rarr;</a>
-                            </div>
-                        `;
-                        container.appendChild(card);
+ <!-- BOTTOM AD -->
+ <div class="ad-banner">
+  <div class="ad-content">
+   <div id="bottom-ad-1" class="ad-slot"></div>
+   <div id="bottom-ad-2" class="ad-slot"></div>
+  </div>
+ </div>
 
-                        // প্রতি ৪টি নিউজের পর পর ইন-ফিড অ্যাড স্লট (প্রথমবার নেটিভ ব্যানার কন্টেইনারসহ)
-                        if ((index + 1) % 4 === 0) {
-                            const inFeedAd = document.createElement('div');
-                            inFeedAd.className = 'ad-banner';
-                            inFeedAd.style.gridColumn = '1 / -1';
+</div>
 
-                            if (!nativeAdPlaced) {
-                                inFeedAd.innerHTML = `<div id="container-81d8467125e3a687366cbef9facc7634"></div>`;
-                                nativeAdPlaced = true;
-                            } else {
-                                inFeedAd.innerHTML = `<a href="https://asiaso.org/4/9870e80de71d208da1fe33d980bc0853" target="_blank" rel="noopener noreferrer" class="direct-link-btn">🔥 আরও ভাইরাল কন্টেন্ট দেখুন</a>`;
-                            }
+<footer>
+ <div class="container">
+  <p>© ২০২৬ ভাইরাল নিউজ পোর্টাল। সর্বস্বত্ব সংরক্ষিত।</p>
+ </div>
+</footer>
 
-                            container.appendChild(inFeedAd);
-                        }
-                    });
+<script>
+/* ==================================
+   AD NETWORK CONFIGURATION
+================================== */
 
-                    marquee.innerText = headlines.slice(0, 6).join('   ★   ');
+const AD_ZONES = [
+ {
+  id:'top-ad-slot',
+  key:'0be3282a818b09517eb5613b914f2e63',
+  width:728,
+  height:90
+ },
+ {
+  id:'sidebar-ad-1',
+  key:'aa236549214d76d6382eaaddc81dd6d0',
+  width:300,
+  height:250
+ },
+ {
+  id:'sidebar-ad-2a',
+  key:'9af02229e85e9f780a5102a650e9ca2f',
+  width:160,
+  height:300
+ },
+ {
+  id:'sidebar-ad-2b',
+  key:'feb691ece4853912c71a2acb12f9f306',
+  width:160,
+  height:600
+ },
+ {
+  id:'bottom-ad-1',
+  key:'224d5e9f55147c4a7e76cc6e96f8a511',
+  width:468,
+  height:60
+ },
+ {
+  id:'bottom-ad-2',
+  key:'37b012d1518e9c9aff7b65c49d9cb895',
+  width:320,
+  height:50
+ }
+];
 
-                    const now = new Date().toLocaleTimeString('bn-BD');
-                    document.getElementById('last-updated').innerText = `সর্বশেষ আপডেট: ${now}`;
-                } else {
-                    container.innerHTML = '<div class="loader">দুঃখিত, এই মুহূর্তে নতুন খবর লোড করা সম্ভব হচ্ছে না।</div>';
-                }
-            } catch (error) {
-                console.error('Error fetching news:', error);
-                container.innerHTML = '<div class="loader">ইন্টারনেট সংযোগ বা সার্ভার সমস্যার কারণে খবর লোড হয়নি।</div>';
-            }
-        }
+function loadAdZone(zone) {
+ return new Promise(resolve => {
+  const container = document.getElementById(zone.id);
 
-        function loadNews(url, btnElement) {
-            currentFeedUrl = url;
-            document.querySelectorAll('.cat-btn').forEach(btn => btn.classList.remove('active'));
-            btnElement.classList.add('active');
-            fetchNews(url);
-        }
+  if (!container) {
+   resolve(false);
+   return;
+  }
 
-        window.onload = () => {
-            fetchNews(currentFeedUrl);
-        };
+  if (container.dataset.loaded === 'true') {
+   resolve(true);
+   return;
+  }
 
-        setInterval(() => {
-            fetchNews(currentFeedUrl);
-        }, 600000);
-    </script>
+  container.dataset.loaded = 'true';
+
+  window.atOptions = {
+   key:zone.key,
+   format:'iframe',
+   height:zone.height,
+   width:zone.width,
+   params:{}
+  };
+
+  const script = document.createElement('script');
+  script.async = true;
+  script.setAttribute('data-cfasync','false');
+
+  script.src =
+   'https://brijmohan.org/22/' + zone.key;
+
+  script.onload = () => resolve(true);
+
+  script.onerror = () => {
+   console.warn('Ad loading failed:',zone.key);
+   container.dataset.loaded = 'false';
+   resolve(false);
+  };
+
+  container.appendChild(script);
+ });
+}
+
+/* Load banner zones sequentially to reduce atOptions conflicts */
+async function initializeBannerAds() {
+ for (const zone of AD_ZONES) {
+  await loadAdZone(zone);
+ }
+}
+
+/* Native ad */
+function loadNativeAd() {
+ const container =
+  document.getElementById(
+   'container-81d8467125e3a687366cbef9facc7634'
+  );
+
+ if (!container) return;
+
+ const script = document.createElement('script');
+
+ script.async = true;
+ script.setAttribute('data-cfasync','false');
+ script.src =
+  'https://brijmohan.org/21/81d8467125e3a687366cbef9facc7634';
+
+ container.appendChild(script);
+}
+
+/* Other original network scripts */
+function loadAdditionalAds() {
+ const scripts = [
+  'https://brijmohan.org/14/cdceeca699d89d1568572d507106aded',
+  'https://ahuramazda.org/1/a15eaa3a0b4fa58e997b2c79001fef05'
+ ];
+
+ scripts.forEach(url => {
+  const script = document.createElement('script');
+  script.async = true;
+  script.setAttribute('data-cfasync','false');
+  script.src = url;
+  script.onerror = () =>
+   console.warn('Additional ad failed:',url);
+
+  document.body.appendChild(script);
+ });
+}
+
+/* ==================================
+   NEWS SYSTEM
+================================== */
+
+const RSS_API =
+ 'https://api.rss2json.com/v1/api.json?rss_url=';
+
+let currentFeed =
+ 'https://www.bbc.com/bengali/index.xml';
+
+let loading = false;
+
+const DEFAULT_IMAGE =
+ 'https://images.unsplash.com/photo-1504711434969-e33886168f5c?auto=format&fit=crop&w=600&q=80';
+
+function safeURL(url) {
+ try {
+  const parsed = new URL(url);
+  return ['https:','http:'].includes(parsed.protocol)
+   ? parsed.href : DEFAULT_IMAGE;
+ } catch {
+  return DEFAULT_IMAGE;
+ }
+}
+
+function createNewsCard(item, feedTitle) {
+ const card = document.createElement('article');
+ card.className = 'news-card';
+
+ const image = document.createElement('img');
+ image.className = 'news-img';
+ image.loading = 'lazy';
+ image.alt = 'News Image';
+ image.src = safeURL(
+  item.thumbnail ||
+  (item.enclosure && item.enclosure.link) ||
+  DEFAULT_IMAGE
+ );
+ image.onerror = () => {
+  image.src = DEFAULT_IMAGE;
+ };
+
+ const content = document.createElement('div');
+ content.className = 'news-content';
+
+ const meta = document.createElement('div');
+ meta.className = 'news-meta';
+
+ const source = document.createElement('span');
+ source.textContent = feedTitle || 'ভাইরাল নিউজ';
+
+ const date = document.createElement('span');
+ const parsedDate = new Date(item.pubDate);
+
+ date.textContent = isNaN(parsedDate.getTime())
+  ? ''
+  : parsedDate.toLocaleDateString('bn-BD');
+
+ meta.append(source,date);
+
+ const title = document.createElement('a');
+ title.className = 'news-title';
+ title.textContent = item.title || 'সর্বশেষ খবর';
+ title.href = safeURL(item.link);
+ title.target = '_blank';
+ title.rel = 'noopener noreferrer';
+
+ const description = document.createElement('p');
+ description.className = 'news-desc';
+
+ const parser = new DOMParser();
+ const parsed = parser.parseFromString(
+  item.description || '',
+  'text/html'
+ );
+
+ description.textContent =
+  parsed.body.textContent.trim().slice(0,450);
+
+ const readMore = document.createElement('a');
+ readMore.className = 'read-more';
+ readMore.textContent = 'বিস্তারিত পড়ুন →';
+ readMore.href = safeURL(item.link);
+ readMore.target = '_blank';
+ readMore.rel = 'noopener noreferrer';
+
+ content.append(meta,title,description,readMore);
+ card.append(image,content);
+
+ return card;
+}
+
+async function fetchNews(feedUrl) {
+ if (loading) return;
+
+ loading = true;
+
+ const container =
+  document.getElementById('news-container');
+
+ container.innerHTML =
+  '<div class="loader">তাজা খবর সংগ্রহ করা হচ্ছে...</div>';
+
+ try {
+  const response = await fetch(
+   RSS_API + encodeURIComponent(feedUrl)
+  );
+
+  if (!response.ok) throw new Error('RSS API error');
+
+  const data = await response.json();
+
+  if (data.status !== 'ok' ||
+      !data.items ||
+      !data.items.length) {
+   throw new Error('No news available');
+  }
+
+  const fragment = document.createDocumentFragment();
+  const headlines = [];
+
+  data.items.forEach((item,index) => {
+   fragment.appendChild(
+    createNewsCard(item,data.feed?.title)
+   );
+
+   headlines.push(item.title || '');
+
+   /* Native ad remains in its separate fixed slot.
+      No duplicate native ad IDs are created. */
+  });
+
+  container.replaceChildren(fragment);
+
+  document.getElementById(
+   'breaking-marquee'
+  ).textContent = headlines.slice(0,6).join(' ★ ');
+
+  document.getElementById(
+   'last-updated'
+  ).textContent =
+   'সর্বশেষ আপডেট: ' +
+   new Date().toLocaleTimeString('bn-BD');
+
+ } catch(error) {
+  console.error('News error:',error);
+
+  container.innerHTML =
+   '<div class="loader">দুঃখিত, এই মুহূর্তে খবর লোড হচ্ছে না। কিছুক্ষণ পরে আবার চেষ্টা করুন।</div>';
+
+ } finally {
+  loading = false;
+ }
+}
+
+function loadNews(url,button) {
+ currentFeed = url;
+
+ document.querySelectorAll('.cat-btn')
+  .forEach(btn => btn.classList.remove('active'));
+
+ if (button) button.classList.add('active');
+
+ fetchNews(url);
+}
+
+/* ==================================
+   INITIALIZATION
+================================== */
+
+document.addEventListener('DOMContentLoaded',() => {
+
+ fetchNews(currentFeed);
+
+ initializeBannerAds();
+
+ loadNativeAd();
+
+ loadAdditionalAds();
+
+});
+
+/* Automatic news refresh every 10 minutes */
+setInterval(() => {
+ if (!document.hidden) {
+  fetchNews(currentFeed);
+ }
+},600000);
+
+</script>
+
 </body>
-</html>
+    </html>
